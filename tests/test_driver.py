@@ -94,3 +94,23 @@ def test_instance_names_its_driver_without_a_fix() -> None:
     sent = _publish(GpsFix(fix_quality="no_fix"))
     assert json.loads(sent["renewvan/gps/gps/driver"]) == "gps"
     assert "renewvan/gps/gps/latitude" not in sent
+
+
+def test_losing_the_fix_clears_no_position_field() -> None:
+    """The last fix stays retained as the van's last known position (hub ADR 0038)."""
+    sent = _publish(GpsFix(fix_quality="no_fix"))
+    for prop in ("latitude", "longitude", "fix_time", "altitude_m", "speed_kmh", "course_deg"):
+        assert f"renewvan/gps/gps/{prop}" not in sent
+    assert all(payload != "" for payload in sent.values())
+
+
+def test_every_fix_is_dated() -> None:
+    sent = _publish(
+        GpsFix(
+            fix_quality="gps",
+            latitude=48.1,
+            longitude=11.5,
+            fix_time="2026-11-24T10:00:00+00:00",
+        )
+    )
+    assert json.loads(sent["renewvan/gps/gps/fix_time"]) == "2026-11-24T10:00:00+00:00"
