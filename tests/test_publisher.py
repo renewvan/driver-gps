@@ -132,7 +132,7 @@ def test_an_unchanged_value_is_skipped_until_the_heartbeat_or_a_reconnect(
 ) -> None:
     now = [0.0]
     monkeypatch.setattr(publisher_module.time, "monotonic", lambda: now[0])
-    topic = "renewvan/gps/gps/latitude"
+    topic = "renewvan/entity/gps/gps/latitude"
     for value in ("1", "1", "1", "2"):
         publisher.publish(topic, value)
     now[0] = publisher_module.HEARTBEAT_S
@@ -141,3 +141,8 @@ def test_an_unchanged_value_is_skipped_until_the_heartbeat_or_a_reconnect(
     publisher.publish(topic, "2")
 
     assert [p.payload for p in fake.published if p.topic == topic] == ["1", "2", "2", "2"]
+
+
+def test_info_and_health_live_under_the_driver_kind() -> None:
+    assert INFO_TOPIC == "renewvan/driver/gps/info"
+    assert HEALTH_TOPIC == "renewvan/driver/gps/health"

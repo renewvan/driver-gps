@@ -9,7 +9,7 @@ independent of the Python that computes it.
 A single resolved position reading from the GPS/GLONASS/BeiDou module,
 combining its most recent GGA (position/quality/satellites/altitude/HDOP)
 and RMC (speed/course/UTC date-time) NMEA sentences. Everything this Driver
-publishes under `renewvan/gps/<id>/` is derived from the current fix.
+publishes under `renewvan/entity/gps/<id>/` is derived from the current fix.
 _Avoid_: Reading, sample (NMEA-specific term, not this project's vocabulary).
 
 **fix_quality**:
@@ -33,8 +33,8 @@ _Avoid_: Identity field (doesn't apply to this Driver — don't invent one).
 **driver**:
 Attribution, not a measurement: the key of the Driver that publishes this
 instance (`"gps"`, equal to manifest.json's `driver` and to the
-`renewvan/gps/info` topic segment), published retained on
-`renewvan/gps/<id>/driver`. It is the one field that is not derived from the
+`renewvan/driver/gps/info` topic segment), published retained on
+`renewvan/entity/gps/<id>/driver`. It is the one field that is not derived from the
 fix, so it is published on every poll even with `no_fix`.
 _Avoid_: Device (a Driver is the software that publishes; the GPS module is
 hardware).

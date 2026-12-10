@@ -32,7 +32,7 @@ class MqttConfig:
 
 @dataclass(frozen=True)
 class DriverConfig:
-    id: str  # topic path segment, e.g. renewvan/gps/<id>/...
+    id: str  # topic path segment, e.g. renewvan/entity/gps/<id>/...
     update_interval_ms: int
     serial_port: str  # e.g. /dev/ttyACM0 (u-blox native USB) or /dev/ttyUSB0 (CP2102/CH340 clone)
     baud_rate: int  # NMEA output baud rate; 9600 is the near-universal default
