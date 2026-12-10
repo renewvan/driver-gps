@@ -125,3 +125,19 @@ def test_clean_shutdown_flips_health_but_does_not_clear_info(
 
 def test_last_will_flips_health_only(publisher: Publisher, fake: _FakeClient) -> None:
     assert fake.will == _Published(HEALTH_TOPIC, "offline", qos=1, retain=True)
+
+
+def test_an_unchanged_value_is_skipped_until_the_heartbeat_or_a_reconnect(
+    publisher: Publisher, fake: _FakeClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    now = [0.0]
+    monkeypatch.setattr(publisher_module.time, "monotonic", lambda: now[0])
+    topic = "renewvan/gps/gps/latitude"
+    for value in ("1", "1", "1", "2"):
+        publisher.publish(topic, value)
+    now[0] = publisher_module.HEARTBEAT_S
+    publisher.publish(topic, "2")
+    _connect(fake)
+    publisher.publish(topic, "2")
+
+    assert [p.payload for p in fake.published if p.topic == topic] == ["1", "2", "2", "2"]
