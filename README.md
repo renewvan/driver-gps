@@ -17,7 +17,7 @@ feed to remap), parses with `pynmea2`, and publishes via `pyserial`.
 
 ## Topics published
 
-Retained, under `renewvan/gps/<id>/`:
+Retained, under `renewvan/entity/gps/<id>/`:
 
 Every field is **live** (republished on every poll, default 3s) — there
 are no identity/startup-only fields. Position tracking has no meaningful
@@ -35,19 +35,19 @@ turns this live stream into a trip history, not this Driver.
 - `speed_kmh` — number ≥0, ground speed converted from RMC's knots (×1.852); present only when `fix_quality != no_fix`
 - `course_deg` — number 0–360, track made good, degrees true (RMC); present only when `fix_quality != no_fix`
 - `fix_time` — string, ISO-8601 UTC timestamp with explicit `+00:00` offset (RMC date+time — the GPS clock is always UTC); present only when `fix_quality != no_fix`
-- `driver` — string, always `"gps"`: the key of the Driver that publishes this instance (equals manifest.json's `driver` and the `renewvan/gps/info` segment). Republished on every poll with the other retained fields, so it survives a broker restart or reconnect; unconditional, even without a fix.
+- `driver` — string, always `"gps"`: the key of the Driver that publishes this instance (equals manifest.json's `driver` and the `renewvan/driver/gps/info` segment). Republished on every poll with the other retained fields, so it survives a broker restart or reconnect; unconditional, even without a fix.
 
 **Driver liveness** (not GPS-keyed):
-- `renewvan/gps/health` — `online`/`offline` via MQTT LWT
-- `renewvan/gps/info` — retained Driver info (see below)
+- `renewvan/driver/gps/health` — `online`/`offline` via MQTT LWT
+- `renewvan/driver/gps/info` — retained Driver info (see below)
 
 Payload shapes match `hub`'s `schema/gps.schema.json`.
 
 ## Driver info
 
 On every MQTT connect the Driver publishes retained JSON to
-`renewvan/gps/info`, **immediately before** `online` on
-`renewvan/gps/health`. Info stays retained when the Driver goes offline or its
+`renewvan/driver/gps/info`, **immediately before** `online` on
+`renewvan/driver/gps/health`. Info stays retained when the Driver goes offline or its
 last will fires, so a consumer can show "offline, last seen vX".
 
 The payload is `manifest.json` (repo root) plus two runtime fields:

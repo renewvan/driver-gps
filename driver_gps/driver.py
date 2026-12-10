@@ -1,4 +1,4 @@
-"""Publish loop: NMEA read -> renewvan/gps/<id>/<property>.
+"""Publish loop: NMEA read -> renewvan/entity/gps/<id>/<property>.
 
 Field shape per hub's schema/gps.schema.json: this Driver owns the sensing
 (reads a USB-serial GPS/GLONASS/BeiDou module directly, NMEA 0183 output)
@@ -24,12 +24,13 @@ from driver_gps.serial_reader import SerialReader
 logger = logging.getLogger(__name__)
 
 # This Driver's key: its repo name minus `driver-`, equal to manifest.json's `driver` and to the
-# `renewvan/<key>/info` segment. Entity instances name it on `renewvan/gps/<id>/driver`.
+# `renewvan/driver/<key>/info` segment. Entity instances name it on
+# `renewvan/entity/gps/<id>/driver`.
 DRIVER_KEY = "gps"
 
 
 def _topic(instance_id: str, prop: str) -> str:
-    return f"renewvan/gps/{instance_id}/{prop}"
+    return f"renewvan/entity/gps/{instance_id}/{prop}"
 
 
 def satellites_payload(satellites: tuple[Satellite, ...]) -> list[dict[str, object]]:
