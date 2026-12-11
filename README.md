@@ -53,7 +53,7 @@ last will fires, so a consumer can show "offline, last seen vX".
 The payload is `manifest.json` (repo root) plus two runtime fields:
 
 - **Manifest** — `driver`, `product`, `source`, `publishes`, optional
-  `manufacturer`/`homepage`. It is the only hand-edited part. It must **not**
+  `manufacturer`. It is the only hand-edited part. It must **not**
   contain `version` or `board_serial`; CI validates it against the hub's
   `driver-manifest.schema.json` through hub's reusable manifest workflow
   (`.github/workflows/manifest.yml`; its `hub-ref` is the same pinned hub
